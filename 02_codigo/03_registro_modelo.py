@@ -1,7 +1,7 @@
 import mlflow
 
 seed_random = 2026
-EXPERIMENT_NAME = "clasificacion_v6"
+EXPERIMENT_NAME = "clasificacion"
 
 mlflow.set_tracking_uri("http://localhost:5000")
 mlflow.set_experiment(EXPERIMENT_NAME)
@@ -57,29 +57,3 @@ client.transition_model_version_stage(
 )
 print(f"Modelo '{mejor_nombre}' registrado como 'MejorModelo' v{registered.version} → Production")
 
-# ── Serving (local, un solo comando) ─────────────────────────
-# Levanta un REST endpoint en http://127.0.0.1:5001/invocations
-# Ejecutar en terminal:
-#
-#   mlflow models serve \
-#       --model-uri "models:/MejorModelo/Production" \
-#       --port 5001 \
-#       --no-conda
-#
-# O de forma programática desde Python:
-#import subprocess, sys
-#
-#serve_cmd = [
-#    sys.executable, "-m", "mlflow", "models", "serve",
-#    "--model-uri", "models:/MejorModelo/Production",
-#    "--port",      "5001",
-#    "--no-conda",
-#]
-#print("\nIniciando servidor de inferencia...")
-#print("  →", " ".join(serve_cmd))
-#print("  Endpoint: http://127.0.0.1:5001/invocations\n")
-#
-## Lanza el servidor en segundo plano (no bloquea el script)
-#server_process = subprocess.Popen(serve_cmd)
-#print(f"Servidor arrancado (PID {server_process.pid}).")
-#print("Para detenerlo: server_process.terminate()")
