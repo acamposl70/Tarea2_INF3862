@@ -1,15 +1,15 @@
 import mlflow
 
 seed_random = 2026
-EXPERIMENT_NAME = "clasificacion"
+EXPERIMENT_NAME = "clasificacion_marketing_bank"
 
 mlflow.set_tracking_uri("http://localhost:5000")
 mlflow.set_experiment(EXPERIMENT_NAME)
 
 
 # ─────────────────────────────────────────────────────────────
-# 5. SELECCIÓN Y SERVING DEL MEJOR MODELO
-#    Criterio: mayor accuracy_test entre los 6 runs del experimento
+# SELECCIÓN Y SERVING DEL MEJOR MODELO
+# Criterio: mayor accuracy_test entre los 6 runs del experimento
 # ─────────────────────────────────────────────────────────────
 client     = mlflow.tracking.MlflowClient()
 experiment = client.get_experiment_by_name(EXPERIMENT_NAME)
@@ -55,5 +55,5 @@ client.transition_model_version_stage(
     version = registered.version,
     stage   = "Production",
 )
-print(f"Modelo '{mejor_nombre}' registrado como 'MejorModelo' v{registered.version} → Production")
+print(f"Modelo '{mejor_nombre}' registrado como 'MejorModelo' v{registered.version} -> Production")
 

@@ -4,3 +4,4 @@ __pycache__/
 input.csv
 mlflow.db
 mlartifacts/
+02_codigo/predicciones.csv
